@@ -19,6 +19,7 @@ OUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
 
 
 def main() -> None:
+    assert 1 <= len(TEXT) <= 1000, f"recipe is {len(TEXT)} chars, outside the 1-1000 gate"
     os.makedirs(OUT_DIR, exist_ok=True)
     with open(os.path.join(OUT_DIR, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(TEXT + "\n")
